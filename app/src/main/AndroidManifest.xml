@@ -11,15 +11,32 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
+
+        <!-- Welcome Screen is now the launcher -->
         <activity
-            android:name=".MainActivity"
+            android:name=".WelcomeActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Main product catalog -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
+        <!-- Product detail screen -->
+        <activity
+            android:name=".ProductDetailActivity"
+            android:exported="false" />
+
+        <!-- Cart screen -->
+        <activity
+            android:name=".CartActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

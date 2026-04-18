@@ -1,5 +1,7 @@
 package com.example.myapplication.adapter;
 
+import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +10,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.myapplication.ProductDetailActivity;
 import com.example.myapplication.R;
 import com.example.myapplication.data.Product;
 import com.google.android.material.button.MaterialButton;
@@ -61,6 +64,18 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
                 listener.onAddToCartClick(product);
             }
         });
+
+        // Navigate to ProductDetailActivity when the entire card is clicked
+        holder.itemView.setOnClickListener(v -> {
+            Context context = v.getContext();
+            Intent intent = new Intent(context, ProductDetailActivity.class);
+            intent.putExtra(ProductDetailActivity.EXTRA_PRODUCT_ID, product.getId());
+            intent.putExtra(ProductDetailActivity.EXTRA_PRODUCT_NAME, product.getName());
+            intent.putExtra(ProductDetailActivity.EXTRA_PRODUCT_DESCRIPTION, product.getDescription());
+            intent.putExtra(ProductDetailActivity.EXTRA_PRODUCT_PRICE, product.getPrice());
+            intent.putExtra(ProductDetailActivity.EXTRA_PRODUCT_STOCK, product.getStock());
+            context.startActivity(intent);
+        });
     }
 
     @Override
@@ -82,3 +97,4 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         }
     }
 }
+

@@ -13,6 +13,9 @@ public interface ProductDao {
     @Query("SELECT * FROM products")
     List<Product> getAllProducts();
 
+    @Query("SELECT * FROM products WHERE id = :productId")
+    Product getProductById(int productId);
+
     @Query("SELECT COUNT(*) FROM products")
     int getProductCount();
 

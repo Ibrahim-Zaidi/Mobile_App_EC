@@ -1,5 +1,6 @@
 package com.example.myapplication;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Toast;
@@ -11,6 +12,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import com.example.myapplication.adapter.ProductAdapter;
 import com.example.myapplication.data.AppDatabase;
@@ -79,6 +82,23 @@ public class MainActivity extends AppCompatActivity implements ProductAdapter.On
             }
 
             // Load products and update the UI on the main thread
+            List<Product> products = productDao.getAllProducts();
+            runOnUiThread(() -> adapter.setProducts(products));
+        });
+
+        // FAB to open Cart
+        FloatingActionButton fabCart = findViewById(R.id.fabCart);
+        fabCart.setOnClickListener(v -> {
+            Intent cartIntent = new Intent(MainActivity.this, CartActivity.class);
+            startActivity(cartIntent);
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Refresh the product list when returning from ProductDetailActivity or CartActivity
+        executor.execute(() -> {
             List<Product> products = productDao.getAllProducts();
             runOnUiThread(() -> adapter.setProducts(products));
         });

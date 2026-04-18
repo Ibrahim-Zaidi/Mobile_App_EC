@@ -4,9 +4,7 @@ plugins {
 
 android {
     namespace = "com.example.myapplication"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.myapplication"
@@ -44,3 +42,8 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
 }
+
+// AGP 9.0 no longer registers the 'testClasses' lifecycle task that
+// Android Studio / Gradle may still try to invoke.  Register a thin
+// stand-in so the build doesn't fail looking for it.
+tasks.register("testClasses")
